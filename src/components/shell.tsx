@@ -192,7 +192,6 @@ function Sidebar() {
       <SideSearch />
       <nav className="mt-3 flex flex-col gap-1" aria-label="Primary">
         <NavLinks variant="side" items={NAV.slice(0, 3)} />
-        <p className="nav-kicker">Explore</p>
         <NavLinks variant="side" items={[...NAV.slice(3), ...MORE]} />
       </nav>
       <div className="mt-auto flex flex-col gap-1">
@@ -233,7 +232,7 @@ function Sidebar() {
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium">{user?.displayName ?? household}</span>
             <span className="block truncate text-xs text-muted">
-              {user ? (user.role === "owner" ? "Owner" : "Member") : "Household"} · {household}
+              {user ? (user.role === "owner" ? "Owner" : "Member") : "Household"}, {household}
             </span>
           </span>
         </div>
@@ -261,7 +260,7 @@ function Topbar() {
           onClick={() => open({ type: "gift", id: null })}
         >
           <Plus size={16} strokeWidth={1.75} />
-          Gift
+          Log gift
         </button>
       </div>
     </header>

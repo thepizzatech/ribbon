@@ -41,11 +41,11 @@ export function BudgetBar({ spent, planned, budget, label }: { spent: number; pl
       </div>
       <p className="budget-text">
         <b>{formatMoney(spent) ?? "$0"}</b> of {formatMoney(budget)}
-        {planned > 0 ? ` · ${formatMoney(planned)} planned` : ""}
+        {planned > 0 ? `, ${formatMoney(planned)} planned` : ""}
         {over ? (
-          <span className="budget-flag"> · {formatMoney(total - budget)} over</span>
+          <span className="budget-flag">, {formatMoney(total - budget)} over</span>
         ) : (
-          <span> · {formatMoney(Math.max(0, budget - total))} left</span>
+          <span>, {formatMoney(Math.max(0, budget - total))} left</span>
         )}
       </p>
     </div>
@@ -78,7 +78,7 @@ function BudgetEdit({ initial, label, onSave, onCancel }: { initial: number | nu
     >
       <TextInput autoFocus inputMode="decimal" aria-label={label} placeholder="Amount" value={value} onChange={(e) => setValue(e.target.value)} />
       <Button type="submit" small>
-        Save
+        Save budget
       </Button>
       <Button type="button" small variant="ghost" onClick={onCancel}>
         Cancel

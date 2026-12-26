@@ -119,9 +119,6 @@ export function LedgerPage() {
       <div className="page-head">
         <div>
           <h1 className="page-title">Ledger</h1>
-          <p className="mt-1 text-sm text-muted">
-            {gifts.length === 1 ? "1 gift" : `${gifts.length} gifts`}
-          </p>
         </div>
         <div className="actions">
           <Button pill onClick={() => open({ type: "gift", id: null })}>
@@ -252,20 +249,12 @@ export function LedgerPage() {
             </p>
             <dl className="rail-rows">
               <div>
-                <dt>Gifts</dt>
-                <dd>{rows.length}</dd>
-              </div>
-              <div>
                 <dt>Received</dt>
                 <dd>{receivedShown}</dd>
               </div>
               <div>
                 <dt>Given</dt>
                 <dd>{givenShown}</dd>
-              </div>
-              <div>
-                <dt>Recorded</dt>
-                <dd>{total > 0 ? formatMoney(total) : "—"}</dd>
               </div>
             </dl>
           </section>

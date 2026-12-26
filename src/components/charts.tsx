@@ -33,7 +33,7 @@ export function MonthChart({ series, hot, target }: { series: Month[]; hot: numb
                 </div>
               ) : null}
               <span className="tip" aria-hidden="true">
-                {row.full} · {row.received} received · {row.given} given
+                {row.full}: {row.received} received, {row.given} given
               </span>
             </div>
           );
@@ -79,7 +79,7 @@ export function Waterfall({ data }: { data: Breakdown }) {
             </span>
             <span className="wf-value">
               +{fmt(data.unit, row.value)}
-              {data.unit === "usd" ? ` · ${row.count}` : ""}
+              {data.unit === "usd" ? `, ${row.count} ${row.count === 1 ? "gift" : "gifts"}` : ""}
             </span>
           </div>
         );

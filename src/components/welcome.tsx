@@ -149,7 +149,7 @@ export function WelcomeSetup({ username, onDone, onSignOut }: { username: string
           <span className="is-on" />
           <span className={step === 2 ? "is-on" : ""} />
         </div>
-        <p className="welcome-kicker">Welcome setup · Step {step} of 2</p>
+        <p className="text-sm text-muted">Step {step} of 2</p>
 
         {state.isError ? (
           <section className="welcome-card">
@@ -167,10 +167,10 @@ export function WelcomeSetup({ username, onDone, onSignOut }: { username: string
             <h1 className="welcome-title">Welcome to Ribbon.</h1>
             <p className="welcome-lead">Your account is ready. Let’s set up your household: what to call it, and who’s in it. It takes about a minute, and you can change all of it later.</p>
             <section className="welcome-card">
-              <Field label="Family or household name" hint="Shown at the top of your ledger, like “The Rivers”.">
-                <TextInput autoFocus maxLength={80} value={familyName} onChange={(event) => setFamilyName(event.target.value)} />
+              <Field label="Family or household name">
+                <TextInput autoFocus maxLength={80} placeholder="The Rivers" value={familyName} onChange={(event) => setFamilyName(event.target.value)} />
               </Field>
-              <Field label="Your name" hint="How you appear in the ledger. Optional.">
+              <Field label="Your name (optional)">
                 <TextInput maxLength={80} autoComplete="name" value={yourName} onChange={(event) => setYourName(event.target.value)} />
               </Field>
             </section>

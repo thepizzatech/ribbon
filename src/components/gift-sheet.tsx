@@ -244,7 +244,7 @@ export function GiftSheet() {
               onChange={(event) => setNewName(event.target.value)}
             />
             <Button type="button" variant="secondary" onClick={createPerson}>
-              Add
+              Add person
             </Button>
           </div>
         ) : null}
@@ -268,7 +268,7 @@ export function GiftSheet() {
 
         <div className="grid grid-cols-2 gap-3">
           <DateField label="Date" required value={draft.date} onChange={(date) => setDraft((current) => ({ ...current, date }))} />
-          <Field label="Amount" hint="Optional">
+          <Field label="Amount (optional)">
             <TextInput
               inputMode="decimal"
               placeholder="0"

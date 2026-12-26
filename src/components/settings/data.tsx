@@ -203,9 +203,9 @@ function CsvSection() {
       {preview ? (
         <div className="csv-preview stack" aria-live="polite">
           <p className="text-sm">
-            <b>{fileName}</b>: {preview.counts.total} rows · <b>{preview.counts.valid}</b> ready
-            {preview.counts.duplicates ? ` · ${preview.counts.duplicates} already here (skipped)` : ""}
-            {preview.counts.invalid ? ` · ${preview.counts.invalid} need fixing` : ""}
+            <b>{fileName}</b>: {preview.counts.total} rows, <b>{preview.counts.valid}</b> ready
+            {preview.counts.duplicates ? `, ${preview.counts.duplicates} already here (skipped)` : ""}
+            {preview.counts.invalid ? `, ${preview.counts.invalid} need fixing` : ""}
           </p>
           <div className="csv-map">
             {preview.fields.map((field) => (
@@ -334,7 +334,7 @@ function BackupSection() {
           {schedule
             ? schedule.enabled
               ? `Automatic: ${schedule.cron}${schedule.next ? `, next ${new Date(schedule.next).toLocaleString()}` : ""}. Keeps the latest ${schedule.keep}.`
-              : "Automatic backups are off (set BACKUP_CRON to turn them on)."
+              : "Automatic backups are off. Whoever runs this server can turn them on with BACKUP_CRON."
             : ""}
         </p>
       </div>
@@ -364,7 +364,7 @@ function BackupSection() {
             <span className="k">
               {b.name}
               <span className="sub">
-                {b.kind === "auto" ? "Automatic" : b.kind === "manual" ? "Manual" : "Safety copy"} · {size(b.size)} · {new Date(b.createdAt).toLocaleString()}
+                {b.kind === "auto" ? "Automatic" : b.kind === "manual" ? "Manual" : "Safety copy"}, {size(b.size)}, {new Date(b.createdAt).toLocaleString()}
               </span>
             </span>
             <span className="flex items-center gap-1">

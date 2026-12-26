@@ -41,15 +41,15 @@ function ItemForm({
       </Field>
       <div className="wish-form-row">
         <Field label="Link">
-          <TextInput value={draft.url} inputMode="url" placeholder="Optional" onChange={(e) => set("url", e.target.value)} />
+          <TextInput value={draft.url} inputMode="url" placeholder="https://…" onChange={(e) => set("url", e.target.value)} />
         </Field>
         <Field label="Price">
-          <TextInput value={draft.price} inputMode="decimal" placeholder="Optional" onChange={(e) => set("price", e.target.value)} />
+          <TextInput value={draft.price} inputMode="decimal" placeholder="0" onChange={(e) => set("price", e.target.value)} />
         </Field>
       </div>
       <div className="wish-form-row">
         <Field label="Size">
-          <TextInput value={draft.size} maxLength={40} placeholder="Optional" onChange={(e) => set("size", e.target.value)} />
+          <TextInput value={draft.size} maxLength={40} onChange={(e) => set("size", e.target.value)} />
         </Field>
         <label className="lbl">
           Priority
@@ -156,7 +156,7 @@ export function WishlistSection({ personId, personName, isSelf }: { personId: st
         {!adding ? (
           <Button variant="secondary" pill small onClick={() => setAdding(true)}>
             <Plus size={14} strokeWidth={1.75} />
-            Add
+            Add item
           </Button>
         ) : null}
       </div>
@@ -173,7 +173,7 @@ export function WishlistSection({ personId, personName, isSelf }: { personId: st
             <li key={item.id} className="wish">
               <ItemForm
                 initial={{ title: item.title, url: item.url, price: item.price === null ? "" : String(item.price), size: item.size, notes: item.notes, priority: item.priority }}
-                submitLabel="Save"
+                submitLabel="Save item"
                 busy={edit.isPending}
                 error={error}
                 onCancel={() => { setEditing(null); setError(""); }}

@@ -119,7 +119,7 @@ export function PasskeySection() {
               {pk.name}
               <span className="sub">
                 Added {new Date(pk.createdAt).toLocaleDateString()}
-                {pk.lastUsedAt ? ` · used ${new Date(pk.lastUsedAt).toLocaleDateString()}` : ""}
+                {pk.lastUsedAt ? `, last used ${new Date(pk.lastUsedAt).toLocaleDateString()}` : ""}
               </span>
             </span>
             <button type="button" className="icon-btn sm" aria-label={`Remove passkey ${pk.name}`} onClick={() => remove.mutate(pk.id)}>

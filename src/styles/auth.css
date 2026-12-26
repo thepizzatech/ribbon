@@ -227,15 +227,6 @@
   background: var(--color-foreground);
 }
 
-.welcome-kicker {
-  margin-bottom: 18px;
-  color: var(--color-subtle);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .welcome-form {
   display: flex;
   flex-direction: column;

@@ -63,14 +63,14 @@ export function PersonPage({ personId }: { personId: string }) {
         <div className="who">
           <h1 className="page-title">{person.name}</h1>
           <p className="mt-1 text-sm text-muted">
-            {person.role || "No relationship set"} ·{" "}
-            {person.circle === "household" ? "In your household" : "Outside the household"}
-            {me === person.id ? " · This is you" : ""}
+            {person.role || "No relationship set"},{" "}
+            {person.circle === "household" ? "in your household" : "outside the household"}
+            {me === person.id ? ". This is you." : ""}
           </p>
           {person.birthday || person.anniversary ? (
             <p className="mt-1 text-sm text-muted">
               {person.birthday ? `Birthday ${formatMonthDay(person.birthday)}` : ""}
-              {person.birthday && person.anniversary ? " · " : ""}
+              {person.birthday && person.anniversary ? ", " : ""}
               {person.anniversary ? `Anniversary ${formatMonthDay(person.anniversary)}` : ""}
             </p>
           ) : null}
@@ -171,8 +171,8 @@ export function PersonPage({ personId }: { personId: string }) {
                                 <span>
                                   <span className="t">{gift.title}</span>
                                   <span className="s">
-                                    {gaveIt ? `Gave to ${other}` : `Got from ${other}`} ·{" "}
-                                    {gift.occasion} · {formatDate(gift.date)}
+                                    {gaveIt ? `Gave to ${other}` : `Got from ${other}`},{" "}
+                                    {gift.occasion}, {formatDate(gift.date)}
                                   </span>
                                 </span>
                                 <span className="r">

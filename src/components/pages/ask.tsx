@@ -1,5 +1,4 @@
 import { useSearch } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, TextArea } from "@/components/ui";
 import { askLedger } from "@/lib/ask";
@@ -119,7 +118,6 @@ export function AskPage() {
 
       {!error && !pending && !answer ? (
         <div className="ask-idle ask-out" aria-hidden="true">
-          <Sparkles size={22} strokeWidth={1.5} />
           <p>Answers show up here.</p>
           <p>Pick a question on the left or type your own. Ribbon only reads this ledger.</p>
         </div>
@@ -128,7 +126,7 @@ export function AskPage() {
       {answer ? (
         <article className="card ask-out">
           <h2 className="card-title flex items-center gap-2">
-            <Sparkles size={16} strokeWidth={1.5} aria-hidden="true" /> Answer
+            Answer
           </h2>
           <div className="mt-3">
             <Prose text={answer} />

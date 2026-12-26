@@ -44,9 +44,9 @@ function HouseholdsAdmin() {
             <span className="k">
               {h.name}
               <span className="sub">
-                {h.mine ? "Yours · " : ""}
+                {h.mine ? "Yours, " : ""}
                 {h.logins} {h.logins === 1 ? "login" : "logins"}
-                {h.owner ? ` · owner ${h.owner}` : ""}
+                {h.owner ? `, owner ${h.owner}` : ""}
               </span>
             </span>
           </li>
@@ -160,7 +160,7 @@ export function SharingTab() {
             >
               <TextInput value={joinCode} placeholder="Have a code? Paste it" aria-label="Invite code from another household" autoComplete="off" onChange={(e) => setJoinCode(e.target.value)} />
               <Button type="submit" disabled={!joinCode.trim() || join.isPending}>
-                Link
+                Link household
               </Button>
             </form>
           </>

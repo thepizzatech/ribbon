@@ -93,8 +93,8 @@ export function PersonSheet() {
           <RelationshipSelect value={relationship} onChange={setRelationship} />
         </Field>
         {relationship === "other" ? (
-          <Field label="Describe them" hint="Neighbor, coworker, teacher">
-            <TextInput value={custom} maxLength={40} onChange={(event) => setCustom(event.target.value)} />
+          <Field label="Describe them">
+            <TextInput placeholder="Neighbor, coworker, teacher" value={custom} maxLength={40} onChange={(event) => setCustom(event.target.value)} />
           </Field>
         ) : null}
         <div className="segment cols-2" role="group" aria-label="Circle">
@@ -172,7 +172,7 @@ export function PersonSheet() {
               >
                 <span className="font-medium">{gift.title}</span>
                 <span className="mt-1 block text-sm text-muted">
-                  {gift.giverId === existing.id ? "Gave" : "Got"} · {personName(people, gift.giverId === existing.id ? gift.receiverId : gift.giverId)} · {formatDate(gift.date)}
+                  {gift.giverId === existing.id ? "Gave to" : "Got from"} {personName(people, gift.giverId === existing.id ? gift.receiverId : gift.giverId)}, {formatDate(gift.date)}
                 </span>
               </button>
             </li>

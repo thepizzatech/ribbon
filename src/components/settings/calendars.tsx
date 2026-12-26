@@ -107,13 +107,13 @@ function ConnectionRow({ c }: { c: Connection }) {
           </p>
           <p className="conn-sub">
             {KIND[c.kind]}
-            {c.host ? ` · ${c.host}` : ""}
-            {c.account ? ` · ${c.account}` : ""}
-            {c.calendars.length > 0 ? ` · ${c.calendars.join(", ")}` : ""}
+            {c.host ? `, ${c.host}` : ""}
+            {c.account ? `, ${c.account}` : ""}
+            {c.calendars.length > 0 ? <span className="block">{c.calendars.join(", ")}</span> : null}
           </p>
           <p className={cn("conn-sub", problem && "conn-bad")} role={problem ? "alert" : undefined}>
-            {problem ? (c.lastError ?? "This calendar couldn’t be refreshed.") : `${c.syncs ? ago(c.lastSyncedAt) : "Imported from a file"} · ${plural(c.eventCount, "event")}`}
-            {!problem && c.lastError ? ` · ${c.lastError}` : ""}
+            {problem ? (c.lastError ?? "This calendar couldn’t be refreshed.") : `${c.syncs ? ago(c.lastSyncedAt) : "Imported from a file"}, ${plural(c.eventCount, "event")}`}
+            {!problem && c.lastError ? <span className="block">{c.lastError}</span> : null}
           </p>
         </div>
         <div className="conn-actions">
@@ -202,7 +202,7 @@ function Reviews() {
             <li key={key} className="rev">
               <p className="font-medium">{label(i)}</p>
               <p className="text-xs text-muted">
-                “{i.title}” in {i.connectionName} · {pretty(i.date)}
+                “{i.title}” in {i.connectionName}, {pretty(i.date)}
               </p>
               {clash?.key === key ? (
                 <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -264,13 +264,13 @@ function Connect({ providers }: { providers: { google: boolean } }) {
     toast(label);
   };
   const base = { name: name.trim() || undefined, color, shared };
-  const addUrl = useMutation({ mutationFn: () => xapi.addCalendarUrl({ url: url.trim(), ...base }), onSuccess: (d) => after(`${d.connection.name} connected · ${plural(d.connection.eventCount, "event")}`), onError: (e) => setError(msg(e, "Couldn’t add that calendar.")) });
+  const addUrl = useMutation({ mutationFn: () => xapi.addCalendarUrl({ url: url.trim(), ...base }), onSuccess: (d) => after(`${d.connection.name} connected (${plural(d.connection.eventCount, "event")})`), onError: (e) => setError(msg(e, "Couldn’t add that calendar.")) });
   const upload = useMutation({
     mutationFn: async (f: File) => {
       if (f.size > 5 * 1024 * 1024) throw new Error("That file is bigger than 5 MB.");
       return xapi.uploadCalendar({ text: await f.text(), ...base, name: base.name ?? f.name.replace(/\.ics$/i, "") });
     },
-    onSuccess: (d) => after(`${d.connection.name} imported · ${plural(d.connection.eventCount, "event")}`),
+    onSuccess: (d) => after(`${d.connection.name} imported (${plural(d.connection.eventCount, "event")})`),
     onError: (e) => setError(msg(e, "Couldn’t read that file.")),
   });
   const discover = useMutation({
@@ -284,7 +284,7 @@ function Connect({ providers }: { providers: { google: boolean } }) {
   });
   const addDav = useMutation({
     mutationFn: () => xapi.addCaldav({ ...dav, calendars: [...chosen], ...base }),
-    onSuccess: (d) => after(`${d.connection.name} connected · ${plural(d.connection.eventCount, "event")}`),
+    onSuccess: (d) => after(`${d.connection.name} connected (${plural(d.connection.eventCount, "event")})`),
     onError: (e) => setError(msg(e, "Couldn’t connect.")),
   });
   const google = useMutation({
@@ -347,7 +347,7 @@ function Connect({ providers }: { providers: { google: boolean } }) {
       >
         {mode === "link" ? (
           <>
-            <Field label="Calendar link (iCal / .ics address)" hint="Google: Settings → your calendar → Secret address in iCal format. iCloud and Outlook: publish the calendar and copy its link. webcal:// links work.">
+            <Field label="Calendar link" hint="Google: Settings → your calendar → Secret address in iCal format. iCloud and Outlook: publish the calendar and copy its link. webcal:// links work.">
               <TextInput type="url" inputMode="url" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" value={url} onChange={(e) => setUrl(e.target.value)} required autoComplete="off" />
             </Field>
             <p className="text-xs text-muted">Treat the link like a password: anyone who has it can read the calendar. Ribbon stores it encrypted.</p>
@@ -466,7 +466,7 @@ export function CalendarsTab() {
               {data.sharedWithMe.map((s) => (
                 <li key={s.id} className="flex items-center gap-2 py-1">
                   <span className={cn("conn-dot", `tone-${s.color}`)} aria-hidden="true" />
-                  {s.name} · from {s.owner}
+                  {s.name}, from {s.owner}
                 </li>
               ))}
             </ul>
