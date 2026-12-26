@@ -91,7 +91,7 @@ export function CalendarPage() {
   const s = summary.data;
   const upcoming = useMemo(() => sortedByStart(soon.data?.events ?? []), [soon.data]);
   const nb = upcoming.find((e) => e.source === "birthday");
-  const nextBirthday = nb ? `Next: ${nb.title.replace(/[’']s birthday$/i, "")} · ${new Date(nb.start.slice(0, 10) + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : s ? "None coming up" : " ";
+  const nextBirthday = nb ? `Next: ${nb.title.replace(/[’']s birthday$/i, "")}, ${new Date(nb.start.slice(0, 10) + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : s ? "None coming up" : " ";
 
   return (
     <div className="cal-page" data-view={view}>
@@ -99,7 +99,7 @@ export function CalendarPage() {
         <div className="min-w-0">
           <h1 className="page-title">Calendar</h1>
           <p className="mt-1 text-sm text-muted" aria-live="polite">
-            {titleOf(view, anchor, today)} · {rangeLabel(view, anchor)}
+            {titleOf(view, anchor, today)}, {rangeLabel(view, anchor)}
           </p>
         </div>
         <div className="actions cal-tools">
@@ -123,7 +123,7 @@ export function CalendarPage() {
           </div>
           <button type="button" className="cal-add press" data-tour="add-event" onClick={() => setForm({ open: true, editing: null })}>
             <Plus size={15} strokeWidth={1.75} aria-hidden="true" />
-            <span>Event</span>
+            <span>Add event</span>
           </button>
         </div>
       </header>

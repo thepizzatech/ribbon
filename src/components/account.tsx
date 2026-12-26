@@ -169,7 +169,7 @@ function Logins({ selfId }: { selfId: string }) {
             onChange={(e) => setUsername(e.target.value)}
           />
         </Field>
-        <Field label="Email" hint={sso ? "Optional. Used to match their single sign-on account." : "Optional."}>
+        <Field label="Email (optional)" hint={sso ? "Used to match their single sign-on account." : undefined}>
           <TextInput type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
         <Field label="Password" hint={sso ? "Leave empty for a single sign-on-only login." : "At least 10 characters. Share it with them privately."}>
@@ -208,7 +208,7 @@ export function AccountSection() {
             Account
           </p>
           <p className="mt-1 text-sm font-normal text-muted">
-            Signed in as {user.displayName} ({user.username}) · {user.role === "owner" ? "Owner" : "Member"}
+            Signed in as {user.displayName} ({user.username}), {user.role === "owner" ? "Owner" : "Member"}
           </p>
         </div>
         <ChangePassword />

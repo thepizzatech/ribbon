@@ -213,7 +213,7 @@ export function SetupFlow({ session, onDone }: { session: Session; onDone: (sess
           <TextInput type="password" autoComplete="new-password" value={again} onChange={(event) => setAgain(event.target.value)} />
         </Field>
         {session.setupCodeRequired ? (
-          <Field label="Setup code" hint="Set by whoever runs this server (SETUP_CODE).">
+          <Field label="Setup code" hint="Ask whoever runs this server for the code.">
             <TextInput type="password" autoComplete="off" value={code} onChange={(event) => setCode(event.target.value)} />
           </Field>
         ) : null}

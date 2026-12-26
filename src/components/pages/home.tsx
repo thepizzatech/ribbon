@@ -15,7 +15,6 @@ import {
   Minus,
   Plus,
   ShoppingBag,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -164,7 +163,7 @@ export function HomePage() {
       tone: "tone-in",
       icon: HeartHandshake,
       title: `Thank ${personName(people, gift.giverId)}`,
-      sub: `${gift.title} · ${formatDate(gift.date)}`,
+      sub: `${gift.title}, ${formatDate(gift.date)}`,
       action: "Thanked",
       done: () => updateGift(gift.id, { thanked: true }),
     })),
@@ -173,7 +172,7 @@ export function HomePage() {
       tone: "tone-out",
       icon: ShoppingBag,
       title: `Give ${gift.title}`,
-      sub: `Bought · for ${personName(people, gift.receiverId)} · ${formatDate(gift.date)}`,
+      sub: `Bought for ${personName(people, gift.receiverId)}, ${formatDate(gift.date)}`,
       action: "Given",
       done: () => updateGift(gift.id, { status: "delivered" }),
     })),
@@ -182,7 +181,7 @@ export function HomePage() {
       tone: "tone-warn",
       icon: Lightbulb,
       title: gift.title,
-      sub: `Idea · for ${personName(people, gift.receiverId)} · ${formatDate(gift.date)}`,
+      sub: `Idea for ${personName(people, gift.receiverId)}, ${formatDate(gift.date)}`,
       action: "Bought",
       done: () => updateGift(gift.id, { status: "purchased" }),
     })),
@@ -217,9 +216,6 @@ export function HomePage() {
             <h2 className="card-title" id="hero-title">
               Gifts this year
             </h2>
-            <p className="card-sub">
-              {year} · received and given
-            </p>
             <p className="hero-num mt-6">
               <CountUp value={totals.total} />
             </p>
@@ -229,10 +225,6 @@ export function HomePage() {
                 {last.total > 0 ? `vs ${last.total} in ${year - 1}` : `First year logged`}
               </span>
             </div>
-            <p className="mt-3 text-sm text-muted">
-              {totals.received} received and {totals.given} given
-              {spent && totals.spent > 0 ? `, ${spent} spent on gifts you gave` : ""}.
-            </p>
             {totals.thankRate != null ? (
               <>
                 <div className="progress" aria-hidden="true">
@@ -273,15 +265,6 @@ export function HomePage() {
                   <DeltaPill value={delta(totals.spent, last.spent, (n) => formatMoney(n) ?? "")} />
                 </span>
               </div>
-              <div className="stat-row">
-                Thank-yous sent
-                <span className="end">
-                  <b>
-                    {totals.thanked}
-                    <span className="text-sm font-normal text-muted"> / {totals.received}</span>
-                  </b>
-                </span>
-              </div>
             </div>
             {lastSpent && last.spent > 0 ? <span className="sr-only">Last year you spent {lastSpent}.</span> : null}
           </section>
@@ -292,7 +275,6 @@ export function HomePage() {
                 <h2 className="card-title" id="months-title">
                   By month
                 </h2>
-                <p className="card-sub">Gifts in {year}</p>
               </div>
               <p className="legend">
                 <span>
@@ -360,7 +342,6 @@ export function HomePage() {
               <span className="insight-mesh" aria-hidden="true" />
               <div className="insight-top">
                 <span className="insight-pill">
-                  <Sparkles size={13} strokeWidth={1.75} aria-hidden="true" />
                   Pattern found
                 </span>
                 <span className="insight-step">

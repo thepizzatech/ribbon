@@ -56,7 +56,7 @@ function NewExchange({ onCreated, onCancel }: { onCreated: (id: string) => void;
       </Field>
       <div className="date-pair">
         <DateField label="Date" required value={date} onChange={setDate} />
-        <Field label="Budget per gift" hint="Optional">
+        <Field label="Budget per gift (optional)">
           <TextInput type="number" inputMode="decimal" min="0" value={budget} onChange={(e) => setBudget(e.target.value)} />
         </Field>
       </div>
@@ -76,7 +76,7 @@ function NewExchange({ onCreated, onCancel }: { onCreated: (id: string) => void;
           Cancel
         </Button>
         <Button type="submit" disabled={!name.trim() || create.isPending}>
-          Create
+          Create exchange
         </Button>
       </div>
     </form>
@@ -139,7 +139,7 @@ function Detail({ id, onBack }: { id: string; onBack: () => void }) {
         </h2>
         <p className="mt-1 text-sm text-muted">
           {new Date(`${ex.date}T12:00`).toLocaleDateString(undefined, { dateStyle: "long" })}
-          {ex.budget !== null ? ` · budget ${formatMoney(ex.budget)}` : ""} · organised by {ex.organiser.isMe ? "you" : ex.organiser.name} ({ex.organiser.householdName})
+          {ex.budget !== null ? `, budget ${formatMoney(ex.budget)}` : ""}. Organised by {ex.organiser.isMe ? "you" : ex.organiser.name} ({ex.organiser.householdName}).
         </p>
       </div>
 
@@ -419,9 +419,9 @@ export function SantaPage() {
               <button type="button" className="card santa-card press" style={{ width: "100%", textAlign: "left" }} onClick={() => setSelected(e.id)}>
                 <span className="card-title block">{e.name}</span>
                 <span className="card-sub block">
-                  {new Date(`${e.date}T12:00`).toLocaleDateString(undefined, { dateStyle: "medium" })} · {e.participants.length} people ·{" "}
-                  {e.status === "drawn" ? "Drawn" : "Not drawn yet"}
-                  {e.youAreIn ? " · You’re in" : ""}
+                  {new Date(`${e.date}T12:00`).toLocaleDateString(undefined, { dateStyle: "medium" })}, {e.participants.length} people,{" "}
+                  {e.status === "drawn" ? "drawn" : "not drawn yet"}
+                  {e.youAreIn ? ". You’re in." : "."}
                 </span>
               </button>
             </li>

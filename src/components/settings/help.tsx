@@ -63,7 +63,7 @@ export function HelpTab() {
         </h2>
         <p className="text-sm text-muted">
           Ribbon {s ? `v${s.version}${s.commit ? ` (${s.commit})` : ""}` : versionLabel()}
-          {s?.secure ? " · HTTPS" : ""}
+          {s?.secure ? " (HTTPS)" : ""}
         </p>
         <p className="text-sm text-muted">Asking a question sends the gift list to the assistant. Nothing is sent until you ask.</p>
         <a className="text-sm underline" href="https://github.com/thepizzatech/ribbon#readme" target="_blank" rel="noreferrer">

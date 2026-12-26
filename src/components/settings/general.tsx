@@ -137,7 +137,7 @@ export function GeneralTab() {
             }}
           />
           <Button type="button" variant="secondary" onClick={add}>
-            Add
+            Add occasion
           </Button>
         </div>
         {message ? <p className="text-sm text-primary" role="alert">{message}</p> : null}

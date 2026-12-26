@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Cake, CalendarDays, Gift as GiftIcon, Heart, MapPin, PartyPopper, Plus, Shuffle, Sparkles, Trash2, Users } from "lucide-react";
+import { ArrowRight, Cake, CalendarDays, Gift as GiftIcon, Heart, MapPin, PartyPopper, Plus, Shuffle, Trash2, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useOverlay } from "@/components/overlay";
 import { Button, DateField, Field, Sheet, Switch, TextArea, TextInput } from "@/components/ui";
@@ -42,10 +42,10 @@ export function SidePanel({ upcoming, today, onOpen, onAddEvent, intro }: { upco
           <span className="min-w-0 flex-1">
             <span className="cp-t">
               {e.title}
-              {e.turning ? <span className="cp-sub"> · {e.source === "birthday" ? `turns ${e.turning}` : plural(e.turning, "year")}</span> : null}
+              {e.turning ? <span className="cp-sub"> ({e.source === "birthday" ? `turns ${e.turning}` : plural(e.turning, "year")})</span> : null}
             </span>
             <span className="cp-s">
-              {short(day)} · {daysLabel(daysBetween(today, day))}
+              {short(day)}, {daysLabel(daysBetween(today, day))}
             </span>
             {e.toBuy && e.toBuy.length > 0 ? <span className="cp-need">Needs a gift: {e.toBuy.slice(0, 2).map((t) => t.name.split(" ")[0]).join(", ")}{e.toBuy.length > 2 ? ` +${e.toBuy.length - 2}` : ""}</span> : null}
           </span>
@@ -73,7 +73,6 @@ export function SidePanel({ upcoming, today, onOpen, onAddEvent, intro }: { upco
       </section>
       <div className="cp-actions">
         <Link to="/ask" search={{ q: "What should I buy for the next birthday?" }} className="cp-ask press">
-          <Sparkles size={15} strokeWidth={1.6} aria-hidden="true" />
           <span>Ask Ribbon what to buy</span>
           <ArrowRight size={14} strokeWidth={1.6} aria-hidden="true" />
         </Link>
@@ -111,22 +110,22 @@ export function EventDetail({ event, onClose, onEdit }: { event: CalEvent | null
     window.setTimeout(fn, 60);
   };
   return (
-    <Sheet open onOpenChange={(o) => !o && onClose()} title={event.title} description={`${dateLabel(event)} · ${timeLabel(event)}`}>
+    <Sheet open onOpenChange={(o) => !o && onClose()} title={event.title} description={`${dateLabel(event)}, ${timeLabel(event)}`}>
       <div className="flex flex-col gap-4 pb-2">
         <div className="ev-meta">
           <span className={cn("cp-chip", `tone-${event.tone}`)}>
             <Icon size={14} strokeWidth={1.6} aria-hidden="true" />
           </span>
           <span>{SOURCE_LABEL[event.source]}</span>
-          {event.connectionName ? <span className="text-muted wrap-any">· {event.connectionName}</span> : null}
-          {event.sharedBy ? <span className="text-muted wrap-any">· shared by {event.sharedBy}</span> : null}
-          {event.yearly ? <span className="text-muted">· every year</span> : null}
+          {event.connectionName ? <span className="text-muted wrap-any">{event.connectionName}</span> : null}
+          {event.sharedBy ? <span className="text-muted wrap-any">Shared by {event.sharedBy}</span> : null}
+          {event.yearly ? <span className="text-muted">Every year</span> : null}
         </div>
         {person ? (
           <p className="wrap-any text-sm">
             <Users size={14} strokeWidth={1.5} className="mr-1 inline" aria-hidden="true" />
             {person.name}
-            {event.turning ? ` · ${event.source === "birthday" ? `turns ${event.turning}` : plural(event.turning, "year")}` : ""}
+            {event.turning ? ` (${event.source === "birthday" ? `turns ${event.turning}` : plural(event.turning, "year")})` : ""}
           </p>
         ) : null}
         {event.location ? (
